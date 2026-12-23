@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>地球物理期末報告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6fa; --card:#ffffff; --ink:#1d2a3a; --muted:#5a6b7f;
+  --blue:#35679e; --blue-soft:#e3edf7; --blue-mid:#7fa8cc;
+  --orange:#d97c2b; --orange-soft:#fbeedd; --red:#c0453e;
+  --line:#d9e3ee; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,sans-serif;font-size:18px;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 90px}
+
+/* top nav */
+nav.top{position:sticky;top:0;z-index:40;background:rgba(243,246,250,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+nav.top .inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav.top a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
+nav.top a:hover{background:var(--blue-soft)}
+nav.top .spacer{flex:1}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:999px;
+  padding:9px 20px;font-weight:700;font-size:16px}
+.btn:hover{background:#2a5687}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue-soft)}
+
+section.page{background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:44px 48px;margin-top:28px;box-shadow:0 2px 14px rgba(53,103,158,.06)}
+@media(max-width:640px){section.page{padding:28px 20px}body{font-size:17px}}
+
+/* cover */
+.cover{text-align:left;padding:64px 48px 52px;background:
+  radial-gradient(560px 300px at 88% -10%,#dbe9f6 0,transparent 65%),
+  radial-gradient(420px 260px at -6% 108%,#fbeedd 0,transparent 60%),#fff}
+.cover .kicker{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:15px;margin:0 0 10px}
+.cover h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,7vw,68px);
+  line-height:1.2;margin:0 0 16px}
+.cover .sub{font-size:clamp(18px,2.6vw,23px);color:var(--muted);margin:0 0 30px;max-width:34em}
+.cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px}
+.chip.warm{background:var(--orange-soft);color:var(--orange)}
+.cover .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,4.4vw,40px);line-height:1.3;margin:0 0 8px}
+h2 .no{color:var(--blue-mid);margin-right:.35em}
+.lede{color:var(--muted);font-size:19px;margin:0 0 26px;max-width:42em}
+h3{font-size:20px;margin:28px 0 10px;color:var(--blue)}
+p{margin:0 0 14px}
+ul{margin:0 0 14px;padding-left:1.3em}
+li{margin-bottom:6px}
+strong{color:#142334}
+
+/* overview filter + cards */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1.5px solid var(--blue-mid);background:#fff;color:var(--blue);
+  border-radius:999px;padding:8px 20px;font-weight:700}
+.filters button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.hwcard{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fbfcfe;
+  text-decoration:none;color:var(--ink);display:block}
+.hwcard:hover{border-color:var(--blue-mid);background:#fff}
+.hwcard .tag{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.08em}
+.hwcard h4{margin:4px 0 6px;font-size:20px}
+.hwcard p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+.hwcard[hidden]{display:none}
+
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 4px;font-weight:700}
+.flow span{background:var(--blue-soft);color:var(--blue);border-radius:12px;padding:10px 18px}
+.flow i{color:var(--blue-mid);font-style:normal}
+
+/* homework layout */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 6px}
+.stat{background:var(--blue-soft);border-radius:16px;padding:16px 22px;min-width:150px;flex:1}
+.stat b{display:block;font-size:30px;line-height:1.25;color:var(--blue)}
+.stat span{color:var(--muted);font-size:15px}
+.stat.warm{background:var(--orange-soft)} .stat.warm b{color:var(--orange)}
+.linkrow{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.linkbtn{display:inline-flex;align-items:center;min-height:44px;background:var(--blue);color:#fff;
+  text-decoration:none;font-weight:700;border-radius:999px;padding:10px 24px}
+.linkbtn:hover{background:#2a5687}
+.filetag{display:inline-flex;align-items:center;min-height:44px;background:var(--orange-soft);color:var(--orange);
+  font-weight:700;border-radius:999px;padding:10px 24px}
+.note{color:var(--muted);font-size:16px}
+.learned{background:var(--blue-soft);border-radius:var(--radius);padding:26px 30px;margin-top:26px}
+.learned h3{margin-top:0;font-size:23px}
+.learned ol{margin:0;padding-left:1.4em}
+.learned li{margin-bottom:14px}
+.learned li:last-child{margin-bottom:0}
+.learned .key{display:block;font-weight:900;color:var(--blue);font-size:19px}
+
+/* interactive demos */
+.demo{border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:26px;background:#fbfcfe}
+.demo h3{margin-top:0}
+.demo .readout{font-size:20px;font-weight:700;margin-top:12px}
+.demo .readout b{color:var(--blue)}
+input[type=range]{width:100%;height:40px;accent-color:var(--blue)}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{border:1.5px solid var(--blue-mid);background:#fff;color:var(--blue);border-radius:999px;padding:8px 20px;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg.viz{width:100%;height:auto;display:block}
+.bar-row{display:grid;grid-template-columns:110px 1fr 92px;gap:12px;align-items:center;margin:10px 0;font-size:16px}
+.bar-track{background:var(--blue-soft);border-radius:8px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--blue-mid);border-radius:8px;transition:width .15s}
+.bar-fill.fast{background:var(--orange)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:8px}
+.fields label{font-size:15px;font-weight:700;color:var(--muted);display:block}
+.fields input{width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid var(--line);
+  border-radius:12px;font-size:18px;color:var(--ink);background:#fff;min-height:48px}
+.formula{font-size:19px;background:var(--blue-soft);border-radius:12px;padding:12px 18px;margin:14px 0}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-bottom:10px;background:#fff}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+details p{margin:8px 0 4px}
+
+/* reflection */
+.essay{font-size:20.5px;line-height:2.05;max-width:38em}
+.essay p{margin-bottom:20px}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:36px 20px 10px}
+
+/* report mode */
+#progress{position:fixed;top:0;left:0;height:5px;background:var(--orange);width:0;z-index:60;display:none}
+body.presenting{background:var(--bg)}
+body.presenting nav.top,body.presenting footer{display:none}
+body.presenting #progress{display:block}
+body.presenting section.page{display:none;margin-top:18px}
+body.presenting section.page.active{display:block;min-height:calc(100vh - 150px)}
+body.presenting .wrap{padding-bottom:130px}
+#presentBar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
+  background:#fff;border-top:1px solid var(--line);
+  padding:12px 20px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.presenting #presentBar{display:block}
+#presentBar .inner{max-width:1080px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#presentBar .where{font-weight:700;color:var(--muted);font-size:15px}
+#timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:22px;color:var(--blue);min-width:76px;text-align:center}
+#presentBar .spacer{flex:1}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill{transition:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav class="top" aria-label="頁面導覽">
+  <div class="inner">
+    <a href="#cover">封面</a><a href="#overview">主線總覽</a>
+    <a href="#hw1">作業一</a><a href="#hw2">作業二</a><a href="#hw4">作業四</a><a href="#hw5">作業五</a>
+    <a href="#hw6">作業六</a><a href="#hw7">作業七</a><a href="#hw8">作業八</a><a href="#hw9">作業九</a>
+    <a href="#hw10">作業十</a><a href="#reflection">心得</a>
+    <span class="spacer"></span>
+    <button class="btn" type="button" data-present>報告模式</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 封面 -->
+<section class="page cover" id="cover" data-title="封面">
+  <p class="kicker">地球物理通論 · 期末口頭報告</p>
+  <h1>地球物理期末報告</h1>
+  <p class="sub">整理這學期的課程作業，分享我做了什麼、學到了什麼。從地震資料、板塊構造、野外實測到重力計算，一步一步用證據推論看不見的地下構造。</p>
+  <div class="meta">
+    <span class="chip">9 份作業整理</span>
+    <span class="chip">含原連結與附件說明</span>
+    <span class="chip warm">含心得</span>
+  </div>
+  <div class="actions">
+    <button class="btn" type="button" data-present>進入報告模式</button>
+    <a class="btn ghost" href="#overview" style="text-decoration:none;display:inline-flex;align-items:center">先看主線總覽</a>
+  </div>
+</section>
+
+<!-- 主線總覽 -->
+<section class="page" id="overview" data-title="這學期主線總覽">
+  <h2>這學期的主線</h2>
+  <p class="lede">回頭看這學期的作業，其實是一條很清楚的線：先學會怎麼問問題，再用不同方法收集證據，最後把證據變成對地下構造的判斷。</p>
+  <div class="flow" aria-label="學習主線">
+    <span>認識方法</span><i>→</i><span>資料推論</span><i>→</i><span>實作與計算</span><i>→</i><span>概念深化</span><i>→</i><span>反思未來</span>
+  </div>
+  <h3>依類型篩選作業</h3>
+  <div class="filters" role="group" aria-label="作業篩選">
+    <button type="button" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" data-filter="infer" aria-pressed="false">資料與推論</button>
+    <button type="button" data-filter="practice" aria-pressed="false">實作與計算</button>
+    <button type="button" data-filter="concept" aria-pressed="false">概念與反思</button>
+  </div>
+  <div class="grid" id="hwGrid">
+    <a class="hwcard" data-cat="concept" href="#hw1"><span class="tag">作業一</span><h4>課程導論</h4><p>三大支柱、CER 論證與 AI 協作的起點。</p></a>
+    <a class="hwcard" data-cat="infer" href="#hw2"><span class="tag">作業二</span><h4>智利隱沒帶</h4><p>124 筆地震剖面，看見班尼奧夫帶。</p></a>
+    <a class="hwcard" data-cat="infer" href="#hw4"><span class="tag">作業四</span><h4>板塊構造探究</h4><p>地震為什麼排成帶狀？學會用多種證據判斷板塊邊界。</p></a>
+    <a class="hwcard" data-cat="practice" href="#hw5"><span class="tag">作業五</span><h4>挪威海岸線 3D 列印</h4><p>把峽灣地形做成可列印的 STL 模型。</p></a>
+    <a class="hwcard" data-cat="practice" href="#hw6"><span class="tag">作業六</span><h4>折射震測實作</h4><p>鐵鎚敲擊、12 組檢波器量走時。</p></a>
+    <a class="hwcard" data-cat="practice" href="#hw7"><span class="tag">作業七</span><h4>重力異常計算</h4><p>自由空間與布蓋異常計算器。</p></a>
+    <a class="hwcard" data-cat="concept" href="#hw8"><span class="tag">作業八</span><h4>重力探勘概念</h4><p>大地均衡三模型與台灣的例子。</p></a>
+    <a class="hwcard" data-cat="infer" href="#hw9"><span class="tag">作業九</span><h4>爆炸地震學</h4><p>Pg/Lg 判別爆炸與天然地震。</p></a>
+    <a class="hwcard" data-cat="concept" href="#hw10"><span class="tag">作業十</span><h4>OFF THE MAP</h4><p>職涯反思：AI 是放大器。</p></a>
+  </div>
+</section>
+
+<!-- 作業一 -->
+<section class="page" id="hw1" data-title="作業一 · 課程導論">
+  <h2><span class="no">作業一</span>課程導論：先學會怎麼問問題</h2>
+  <p class="lede">第一份作業是課程的入口網站，整理這門課要學什麼、怎麼學。</p>
+  <div class="cols">
+    <div><h3>做了什麼</h3>
+      <ul>
+        <li>整理課程<strong>三大支柱</strong>：地球物理探究（inverse problem，用地表觀測反推地下構造）、CLIL 雙語學習、數位與 AI 工具（PyGMT、Colab、GitHub Pages）。</li>
+        <li>介紹 <strong>CER 論證架構</strong>：主張（Claim）、證據（Evidence）、推理（Reasoning）。</li>
+        <li>列出與 AI 協作時的「四問」，強調查證而不是照單全收。</li>
+      </ul></div>
+    <div><h3>學到什麼</h3>
+      <ul>
+        <li>地球物理的核心不是背公式，而是<strong>從有限的觀測反推看不見的構造</strong>，所以證據和推理的品質很重要。</li>
+        <li>工具（程式、AI、網頁）是手段，判斷要自己做——這句話在後面的作業一直出現。</li>
+      </ul></div>
+  </div>
+  <div class="demo">
+    <h3>小演示：CER 長什麼樣子</h3>
+    <p>以作業四的日本海溝為例，點開看主張、證據、推理如何組起來。</p>
+    <details><summary>主張（Claim）：日本海溝是聚合型板塊邊界</summary>
+      <p>證據（Evidence）：海溝地形、火山島弧、地震震源向大陸方向逐漸變深的隱沒帶。</p>
+      <p>推理（Reasoning）：海洋板塊隱沒會同時造成海溝、岩漿上升形成火山弧，並產生深度遞增的地震，三項證據指向同一個解釋。</p></details>
+  </div>
+  <div class="linkrow"><a class="linkbtn" href="https://hsuansuan123.github.io/Geophysics_intro/" target="_blank" rel="noopener">開啟作業一原網頁 ↗</a></div>
+</section>
+
+<!-- 作業二 -->
+<section class="page" id="hw2" data-title="作業二 · 智利隱沒帶">
+  <h2><span class="no">作業二</span>智利中部隱沒帶：從地震看見板塊下沉</h2>
+  <p class="lede">用真實地震資料畫剖面，親眼看到震源排成的斜面。</p>
+  <div class="stats">
+    <div class="stat"><b>124 筆</b><span>剖面內的地震（USGS，2000 年起 M ≥ 5.2）</span></div>
+    <div class="stat"><b>南緯 30–35°</b><span>智利中部研究範圍</span></div>
+    <div class="stat"><b>約 1500 km</b><span>A–B 剖面長度，兩側各取 ±100 km</span></div>
+    <div class="stat warm"><b>0–300 km</b><span>震源深度範圍（淺 0–70／中 70–150／深 150–300）</span></div>
+  </div>
+  <div class="cols">
+    <div><h3>做了什麼</h3>
+      <ul>
+        <li>抓取 USGS 地震目錄，沿 A–B 線做垂直剖面圖。</li>
+        <li>對照地形：西側是海溝，東側是安地斯山脈。</li>
+      </ul>
+      <h3>關鍵證據</h3>
+      <ul>
+        <li>震源<strong>西淺東深</strong>，排成傾斜的 Wadati–Benioff 帶。</li>
+        <li>結論：納斯卡板塊向東隱沒到南美洲板塊下方。</li>
+      </ul></div>
+    <div><h3>學到什麼</h3>
+      <ul>
+        <li>「隱沒帶」不再是課本示意圖，而是資料裡真的排得出來的斜面。</li>
+        <li>也要誠實看限制：剖面只到 <strong>300 km 深</strong>，還沒涵蓋到約 700 km 的深源地震帶，結論的範圍要講清楚。</li>
+      </ul></div>
+  </div>
+  <div class="demo">
+    <h3>小演示：離海溝越遠，震源越深</h3>
+    <p>拖動滑桿，模擬沿剖面向東移動時震源深度的變化（示意傾角約 30°）。</p>
+    <svg class="viz" viewBox="0 0 640 280" role="img" aria-label="隱沒帶剖面示意圖">
+      <rect x="0" y="0" width="640" height="46" fill="#dbe9f6"/>
+      <text x="20" y="30" font-size="15" fill="#35679e" font-weight="700">太平洋 · 海溝</text>
+      <text x="470" y="30" font-size="16" fill="#35679e" font-weight="700">安地斯山脈</text>
+      <line x1="60" y1="46" x2="580" y2="46" stroke="#7fa8cc" stroke-width="2"/>
+      <line x1="80" y1="46" x2="560" y2="262" stroke="#d97c2b" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="330" y="120" font-size="15" fill="#d97c2b" font-weight="700" transform="rotate(24 330 120)">Wadati–Benioff 帶</text>
+      <circle id="quakeDot" cx="80" cy="46" r="11" fill="#c0453e" stroke="#fff" stroke-width="3"/>
+      <text x="60" y="272" font-size="14" fill="#5a6b7f">深度 0 km</text>
+      <text x="540" y="272" font-size="14" fill="#5a6b7f">300 km</text>
+    </svg>
+    <label for="chileRange" style="font-weight:700">距海溝距離：<span id="chileDist">0</span> km</label>
+    <input type="range" id="chileRange" min="0" max="520" step="10" value="0">
+    <p class="readout">震源深度約 <b id="chileDepth">0 km</b>，屬於<b id="chileZone">淺源（0–70 km）</b></p>
+  </div>
+  <div class="linkrow"><a class="linkbtn" href="https://github.com/Hsuansuan123/HW2" target="_blank" rel="noopener">開啟作業二 GitHub ↗</a></div>
+</section>
+
+<!-- 作業四 -->
+<section class="page" id="hw4" data-title="作業四 · 板塊構造探究">
+  <h2><span class="no">作業四</span>板塊構造探究：地震為什麼排成帶狀？</h2>
+  <p class="lede">這份作業從觀察地震分布開始，重點不是完成多少項目，而是學會如何用證據判斷板塊邊界的類型。</p>
+  <h3>做了什麼</h3>
+  <p>我先觀察全球地震的分布位置，再對照不同地區的地形與地質現象，判斷它們屬於哪一種板塊邊界；也查證了 Anak Krakatau 噴發後出現新陸地的時事，確認新陸地形成的原因。</p>
+  <div class="learned">
+    <h3>學到什麼</h3>
+    <ol>
+      <li><span class="key">地震集中在板塊邊界，不是隨機分布</span>
+        地震大多集中在狹長的帶狀區域，這些地震帶正好對應板塊邊界。也就是說，地震分布本身就是找出板塊邊界位置的重要證據。</li>
+      <li><span class="key">聚合型邊界：海溝、火山弧與深淺不同的地震</span>
+        以日本海溝為例，海洋板塊隱沒時會形成海溝，岩漿上升形成火山島弧；震源也沿著隱沒的板塊由淺到深排列，所以同一地區能同時出現淺源和深源地震。</li>
+      <li><span class="key">張裂型邊界：正斷層與裂谷</span>
+        板塊彼此遠離時，地殼被拉張、變薄，容易形成正斷層和裂谷，例如東非裂谷；如果張裂持續發展，裂谷未來可能進一步形成新的海洋。</li>
+      <li><span class="key">新陸地不一定是板塊抬升</span>
+        Anak Krakatau 噴發後新增約 32.8 公頃陸地，原因是火山噴出物在短時間內大量堆積，而不是板塊運動把地殼抬出海面。看到地形改變時，要先分清楚形成機制，不能直接歸因於板塊運動。</li>
+      <li><span class="key">判斷邊界不能只靠單一現象</span>
+        有火山不一定就是聚合邊界，有地震也不能直接判斷邊界類型。必須結合<strong>地震深度、地形特徵和板塊移動方向</strong>，多項證據互相吻合，結論才可靠。</li>
+    </ol>
+  </div>
+  <h3>案例對照</h3>
+  <details><summary>日本海溝＋島弧 — 聚合型邊界</summary>
+    <p>主張：聚合型邊界。證據：海溝、火山弧、隱沒帶震源深度遞增。推理：海洋板塊隱沒同時解釋三項觀察。</p></details>
+  <p>其他對照案例：喜馬拉雅山、東非裂谷、大西洋中洋脊／冰島、聖安地列斯斷層。</p>
+  <div class="linkrow"><span class="filetag">附件：plate-tectonics-portfolio.md</span></div>
+</section>
+
+<!-- 作業五 -->
+<section class="page" id="hw5" data-title="作業五 · 挪威海岸線 3D 列印">
+  <h2><span class="no">作業五</span>挪威海岸線地形 3D 列印 STL</h2>
+  <p class="lede">選挪威海岸線附近的地形，把二維高程資料做成可以列印出來的實體模型。</p>
+  <div class="cols">
+    <div><h3>為什麼選挪威海岸線</h3>
+      <ul>
+        <li>挪威海岸線非常曲折，<strong>峽灣深切入內陸</strong>，海陸交界的形狀本身就很有特色。</li>
+        <li>峽灣水面與兩側山地之間<strong>高差明顯、地形起伏大</strong>，做成立體模型時特徵很容易看出來，不會只是一塊平板。</li>
+        <li>峽灣是<strong>冰河侵蝕</strong>形成的地貌：冰河把河谷加深加寬，冰退後海水灌入，就成了今天深而窄的海灣。模型做的不只是地形，也是一個地質故事。</li>
+      </ul></div>
+    <div><h3>學到什麼</h3>
+      <ul>
+        <li>把二維地形資料變成摸得到的實體模型，<strong>比例的取捨</strong>會直接改變人對地形的感受。</li>
+        <li>高程資料不能直接拿來用：範圍、海面基準、缺值都要先確認——和心得說的「數據不能直接用」是同一件事。</li>
+      </ul></div>
+  </div>
+  <h3>製作流程</h3>
+  <div class="flow" aria-label="STL 製作流程">
+    <span>選定海岸線附近範圍</span><i>→</i><span>取得地形高程資料（DEM）</span><i>→</i><span>裁切範圍、處理海面與缺值</span><i>→</i><span>設定底座厚度與垂直誇大</span><i>→</i><span>轉成網格、匯出 STL</span><i>→</i><span>切片軟體檢查尺寸／支撐／列印方向</span>
+  </div>
+  <h3>關鍵取捨</h3>
+  <ul>
+    <li><strong>垂直誇大</strong>：太小看不出峽灣與山地的起伏，太大又會讓地形失真、坡度看起來比實際陡很多，要在「看得清楚」和「不騙人」之間拿捏。</li>
+    <li><strong>解析度</strong>：太高檔案大、列印慢；太低則曲折的海岸線和峽灣細節會被磨掉。</li>
+    <li><strong>海面基準</strong>：海面要設為平面當作高度零點，陸地高程才有意義，模型也才站得穩。</li>
+  </ul>
+  <div class="demo">
+    <h3>小演示：垂直誇大怎麼改變地形感受</h3>
+    <p>這是從海面經峽灣到內陸高地的示意剖面（非實際高程數據）。拖動滑桿，看看誇大倍率如何影響起伏。</p>
+    <svg class="viz" viewBox="0 0 640 292" role="img" aria-label="挪威峽灣地形剖面示意圖">
+      <path id="fjordLand" fill="#7fa8cc" stroke="#35679e" stroke-width="2"></path>
+      <rect x="0" y="150" width="640" height="112" fill="#b9d2ea" opacity="0.55"></rect>
+      <line x1="0" y1="150" x2="640" y2="150" stroke="#35679e" stroke-width="2" stroke-dasharray="8 6"/>
+      <rect x="0" y="262" width="640" height="16" fill="#fbeedd" stroke="#d97c2b" stroke-width="1.5"/>
+      <text x="16" y="140" font-size="15" fill="#35679e" font-weight="700">海平面（基準）</text>
+      <text x="168" y="140" font-size="15" fill="#35679e" font-weight="700">峽灣</text>
+      <text x="452" y="34" font-size="15" fill="#35679e" font-weight="700">內陸高地</text>
+      <text x="16" y="290" font-size="13" fill="#d97c2b" font-weight="700">底座</text>
+    </svg>
+    <label for="exaggRange" style="font-weight:700">垂直誇大：<span id="exaggVal">1.5</span> 倍</label>
+    <input type="range" id="exaggRange" min="0.5" max="3" step="0.1" value="1.5">
+    <p class="readout" id="exaggText">—</p>
+  </div>
+</section>
+
+<!-- 作業六 -->
+<section class="page" id="hw6" data-title="作業六 · 折射震測">
+  <h2><span class="no">作業六</span>折射震測實作：親手敲出地下構造</h2>
+  <p class="lede">用鐵鎚敲鐵板當震源，量地震波到各檢波器的時間，反推地層速度。</p>
+  <div class="stats">
+    <div class="stat"><b>12 組</b><span>檢波器，間距 4 m</span></div>
+    <div class="stat"><b>36 m</b><span>敲擊點距離</span></div>
+    <div class="stat"><b>V = D / T</b><span>速度＝距離÷走時</span></div>
+    <div class="stat warm"><b>400 / 1200</b><span>雙層模型 V1 / V2（m/s）</span></div>
+  </div>
+  <div class="cols">
+    <div><h3>做了什麼</h3>
+      <ul>
+        <li>佈置 12 組檢波器（間距 4 m），在 36 m 外用鐵鎚敲擊鐵板產生震波。</li>
+        <li>記錄每個檢波器的初達時間，畫走時曲線。</li>
+        <li>用雙層模型解釋：近處直達波先到（V1=400 m/s），遠處折射波反超（V2=1200 m/s），曲線出現轉折。</li>
+      </ul></div>
+    <div><h3>學到什麼</h3>
+      <ul>
+        <li>實測和計算不一樣：<strong>敲擊力道、地面狀況、環境噪音</strong>都會影響數據。</li>
+        <li>數據不好看時，先檢查過程和儀器，而不是懷疑公式。</li>
+      </ul></div>
+  </div>
+  <div class="demo">
+    <h3>小演示：走時曲線的轉折</h3>
+    <p>拖動距離，看直達波（V1=400 m/s）與折射波（V2=1200 m/s，示意截距 50 ms）誰先到。</p>
+    <label for="ttRange" style="font-weight:700">檢波器距離：<span id="ttDist">12</span> m</label>
+    <input type="range" id="ttRange" min="4" max="60" step="2" value="12">
+    <div class="bar-row"><span>直達波</span><div class="bar-track"><div class="bar-fill" id="barDirect"></div></div><span id="tDirect">—</span></div>
+    <div class="bar-row"><span>折射波</span><div class="bar-track"><div class="bar-fill" id="barRefr"></div></div><span id="tRefr">—</span></div>
+    <p class="readout" id="ttVerdict">—</p>
+  </div>
+  <div class="linkrow"><a class="linkbtn" href="https://hsuansuan123.github.io/Homework6/" target="_blank" rel="noopener">開啟作業六原網頁 ↗</a></div>
+</section>
+
+<!-- 作業七 -->
+<section class="page" id="hw7" data-title="作業七 · 重力計算">
+  <h2><span class="no">作業七</span>重力異常計算器</h2>
+  <p class="lede">把觀測重力一步步修正，得到能反映地下密度差異的異常值。</p>
+  <div class="formula">Δg<sub>FA</sub> = g<sub>obs</sub> − g<sub>t</sub> + δg<sub>FA</sub>　（δg<sub>FA</sub> = 0.3086 mGal/m × 高程）</div>
+  <div class="formula">Δg<sub>B</sub> = Δg<sub>FA</sub> + δg<sub>B</sub>　（δg<sub>B</sub> = −0.04192 × ρ × h，扣除地形岩層質量）</div>
+  <div class="stats">
+    <div class="stat"><b>980900.92</b><span>範例理論重力 g<sub>t</sub>（mGal）</span></div>
+    <div class="stat"><b>−32.96</b><span>範例自由空間異常（mGal）</span></div>
+    <div class="stat warm"><b>−87.57</b><span>範例布蓋異常（mGal）</span></div>
+  </div>
+  <div class="cols">
+    <div><h3>做了什麼</h3>
+      <ul>
+        <li>做了一個網頁計算器，輸入觀測值與高程，自動算自由空間異常與布蓋異常。</li>
+        <li>用範例驗證：自由空間異常 −32.96、布蓋異常 −87.57 mGal。</li>
+      </ul></div>
+    <div><h3>學到什麼</h3>
+      <ul>
+        <li>每一步修正都有物理意義：自由空間修正處理高程，布蓋修正再扣掉測點下方岩層的質量。</li>
+        <li>算出數字只是開始，還要能解釋負異常代表地下質量不足。</li>
+      </ul></div>
+  </div>
+  <div class="demo">
+    <h3>小演示：自己算一次</h3>
+    <p>預設值帶入作業範例的結果，可以改數字看看異常怎麼變。</p>
+    <div class="fields">
+      <label>觀測重力 g<sub>obs</sub>（mGal）<input type="number" id="gObs" step="0.01" value="980717.39"></label>
+      <label>理論重力 g<sub>t</sub>（mGal）<input type="number" id="gT" step="0.01" value="980900.92"></label>
+      <label>高程 h（m）<input type="number" id="gH" step="0.1" value="487.9"></label>
+      <label>岩層密度 ρ（g/cm³）<input type="number" id="gRho" step="0.01" value="2.67"></label>
+    </div>
+    <p class="readout">自由空間異常 <b id="gFA">—</b> mGal　·　布蓋異常 <b id="gB">—</b> mGal</p>
+    <p class="note" id="gNote"></p>
+  </div>
+  <div class="linkrow"><a class="linkbtn" href="https://hsuansuan123.github.io/HW7_calculate_gravity/" target="_blank" rel="noopener">開啟作業七原網頁 ↗</a></div>
+</section>
+
+<!-- 作業八 -->
+<section class="page" id="hw8" data-title="作業八 · 重力探勘概念">
+  <h2><span class="no">作業八</span>重力探勘概念：大地均衡</h2>
+  <p class="lede">山為什麼不會無限長高？地殼如何「浮」在地函上——這份附件整理大地均衡的概念。</p>
+  <div class="cols">
+    <div><h3>三種均衡模型</h3>
+      <ul>
+        <li><strong>Airy 模型</strong>：密度固定、厚度改變——高山底下有深的「山根」。</li>
+        <li><strong>Pratt 模型</strong>：深度固定、密度改變——高山由較輕的岩石組成。</li>
+        <li><strong>撓曲模型</strong>：岩石圈有強度，載重由整片板塊彎曲來支撐。</li>
+      </ul></div>
+    <div><h3>台灣的例子與異常的用途</h3>
+      <ul>
+        <li>台灣因歐亞板塊與菲律賓海板塊<strong>斜向碰撞</strong>，造山與侵蝕都很快，<strong>尚未達到均衡</strong>。</li>
+        <li><strong>自由空間異常</strong>適合看地形與海洋的質量效應。</li>
+        <li><strong>布蓋異常</strong>扣掉地形質量，適合看地下密度與地殼構造。</li>
+      </ul></div>
+  </div>
+  <div class="demo">
+    <h3>小演示：切換三種模型</h3>
+    <div class="seg" role="group" aria-label="均衡模型切換">
+      <button type="button" data-model="airy" aria-pressed="true">Airy</button>
+      <button type="button" data-model="pratt" aria-pressed="false">Pratt</button>
+      <button type="button" data-model="flex" aria-pressed="false">撓曲</button>
+    </div>
+    <svg class="viz" viewBox="0 0 640 250" role="img" aria-label="大地均衡模型示意圖">
+      <rect x="0" y="150" width="640" height="100" fill="#fbeedd"/>
+      <text x="24" y="228" font-size="15" fill="#d97c2b" font-weight="700">地函</text>
+      <g id="model-airy">
+        <path d="M40 150 L200 150 L270 70 L340 150 L600 150 L600 168 L380 168 L270 215 L160 168 L40 168 Z" fill="#7fa8cc"/>
+        <text x="238" y="60" font-size="16" fill="#35679e" font-weight="700">高山</text>
+        <text x="238" y="240" font-size="15" fill="#35679e" font-weight="700">深山根（同密度）</text>
+      </g>
+      <g id="model-pratt" hidden>
+        <rect x="40" y="132" width="150" height="36" fill="#7fa8cc"/>
+        <path d="M190 168 L270 70 L350 168 Z" fill="#b9d2ea"/>
+        <rect x="350" y="132" width="250" height="36" fill="#7fa8cc"/>
+        <line x1="40" y1="168" x2="600" y2="168" stroke="#35679e" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="238" y="60" font-size="16" fill="#35679e" font-weight="700">高山（密度較低）</text>
+        <text x="420" y="196" font-size="15" fill="#35679e" font-weight="700">補償深度一致</text>
+      </g>
+      <g id="model-flex" hidden>
+        <path d="M40 140 Q320 205 600 140 L600 162 Q320 228 40 162 Z" fill="#7fa8cc"/>
+        <path d="M235 152 L320 78 L405 152 Q320 172 235 152 Z" fill="#35679e"/>
+        <text x="288" y="68" font-size="16" fill="#35679e" font-weight="700">載重</text>
+        <text x="420" y="196" font-size="15" fill="#35679e" font-weight="700">整片岩石圈彎曲支撐</text>
+      </g>
+    </svg>
+    <p class="readout" id="modelText">Airy：密度不變、厚度改變，高山底下有深山根，像冰山浮在水上。</p>
+  </div>
+  <div class="linkrow"><span class="filetag">附件：重力探勘概念 PDF</span></div>
+</section>
+
+<!-- 作業九 -->
+<section class="page" id="hw9" data-title="作業九 · 爆炸地震學">
+  <h2><span class="no">作業九</span>爆炸地震學：分辨爆炸與地震</h2>
+  <p class="lede">整理梁文宗老師的演講：地震波不只能研究天然地震，也能判別人工爆炸。</p>
+  <div class="cols">
+    <div><h3>關鍵概念</h3>
+      <ul>
+        <li>用 <strong>Pg/Lg 頻譜比</strong>判別爆炸與天然地震：爆炸的能量集中在 P 波，天然地震的 S 波（Lg）相對較強。</li>
+        <li><strong>TAIGER</strong> 計畫十次炸測，用已知震源校準台灣地下速度構造，也研究 PGV（地表振動速度）衰減。</li>
+        <li>2014/07/31 高雄氣爆估計 <strong>M<sub>L</sub> ≈ 2.18</strong>；西部平原有場址放大效應，同樣震波在平原感受更強。</li>
+      </ul></div>
+    <div><h3>學到什麼</h3>
+      <ul>
+        <li>同一套地震學工具，可以從學術研究延伸到公共安全與災害判讀。</li>
+        <li>判別靠的不是單一數字，而是波形特徵的組合——和作業四的模型修正是同一個道理。</li>
+      </ul></div>
+  </div>
+  <div class="demo">
+    <h3>小演示：Pg/Lg 判別練習</h3>
+    <p>兩個訊號，判斷哪個比較像爆炸、哪個像天然地震。</p>
+    <div class="seg">
+      <button type="button" data-pglg="a">訊號 A：Pg 很強、Lg 很弱</button>
+      <button type="button" data-pglg="b">訊號 B：Pg、Lg 都明顯，Lg 較強</button>
+    </div>
+    <p class="readout" id="pglgText">點一個訊號看判別結果。</p>
+  </div>
+  <div class="linkrow"><a class="linkbtn" href="https://hsuansuan123.github.io/HW9/" target="_blank" rel="noopener">開啟作業九原網頁 ↗</a></div>
+</section>
+
+<!-- 作業十 -->
+<section class="page" id="hw10" data-title="作業十 · OFF THE MAP">
+  <h2><span class="no">作業十</span>OFF THE MAP：職涯反思</h2>
+  <p class="lede">整理王禹翔的分享，把這學期學的東西放到未來的地圖上看。</p>
+  <div class="cols">
+    <div><h3>分享重點</h3>
+      <ul>
+        <li>GPS、GIS、遙測（RS）等空間資訊技術的實際應用。</li>
+        <li><strong>跨領域轉化能力</strong>：把一個領域的方法帶到另一個領域解決問題。</li>
+        <li>AI 是<strong>放大器</strong>，能放大產出，但判斷力必須自己留著。</li>
+        <li>留下學習痕跡：作品和紀錄本身就是未來的證據。</li>
+      </ul></div>
+    <div><h3>我的連結</h3>
+      <ul>
+        <li>這學期用 GitHub Pages 發布作業，就是在留下學習痕跡。</li>
+        <li>AI 幫我整理資料、做網頁，但查證和判斷是我自己的責任——這也是作業四和作業一共同的重點。</li>
+      </ul></div>
+  </div>
+  <div class="linkrow"><a class="linkbtn" href="https://hsuansuan123.github.io/HW10/" target="_blank" rel="noopener">開啟作業十原網頁 ↗</a></div>
+</section>
+
+<!-- 心得 -->
+<section class="page" id="reflection" data-title="這學期的心得">
+  <h2>這學期的心得</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 26px">
+    <span class="chip">學會用 AI</span>
+    <span class="chip warm">數據要確認</span>
+  </div>
+  <div class="essay">
+    <p>這學期我學會使用很多種 AI 工具，查資料、寫程式、整理內容、做網頁都用得上，做作業的效率確實比以前高很多。像是地震資料的整理、重力計算的網頁，還有這次期末報告的整理，AI 都幫了不少忙。</p>
+    <p>不過我也學到一件更重要的事：不管是 AI 給的答案，還是實驗量到的數據，都不能直接拿來用。AI 的回答要確認來源、單位和數值合不合理，實驗資料也要先檢查。做折射震測時，敲擊力道、地面狀況和環境噪音都會影響走時；看智利地震資料時，要先確認範圍和深度有沒有涵蓋完整；算重力異常時，單位和修正項只要錯一個，結果就完全不對。</p>
+    <p>所以現在我拿到任何數據，會先停下來確認一次，再開始用。AI 讓我做得更快，但確認這一步，還是要自己來。</p>
+  </div>
+</section>
+
+</main>
+<footer>地球物理通論期末報告 · 作業原連結見各段落</footer>
+
+<div id="presentBar" aria-label="報告模式控制列">
+  <div class="inner">
+    <button class="btn ghost" type="button" id="prevBtn">← 上一頁</button>
+    <button class="btn ghost" type="button" id="nextBtn">下一頁 →</button>
+    <span class="where" id="whereText"></span>
+    <span class="spacer"></span>
+    <span id="timer">00:00</span>
+    <button class="btn ghost" type="button" id="timerBtn">開始計時</button>
+    <button class="btn ghost" type="button" id="timerReset">歸零</button>
+    <button class="btn" type="button" id="exitPresent">結束報告</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var pages = Array.prototype.slice.call(document.querySelectorAll("section.page"));
+  var current = 0, presenting = false;
+
+  /* ---------- filter ---------- */
+  var filterBtns = document.querySelectorAll("[data-filter]");
+  var cards = document.querySelectorAll("#hwGrid .hwcard");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      cards.forEach(function(c){
+        c.hidden = !(f === "all" || c.getAttribute("data-cat") === f);
+      });
+    });
+  });
+
+  /* ---------- report mode ---------- */
+  var whereText = document.getElementById("whereText");
+  var progress = document.getElementById("progress");
+  function show(i){
+    current = Math.max(0, Math.min(pages.length - 1, i));
+    pages.forEach(function(p, idx){ p.classList.toggle("active", idx === current); });
+    whereText.textContent = (current + 1) + " / " + pages.length + " · " + pages[current].getAttribute("data-title");
+    progress.style.width = ((current + 1) / pages.length * 100) + "%";
+    window.scrollTo(0, 0);
+  }
+  function enterPresent(){
+    presenting = true;
+    document.body.classList.add("presenting");
+    var hash = location.hash.replace("#","");
+    var idx = pages.findIndex(function(p){ return p.id === hash; });
+    show(idx >= 0 ? idx : 0);
+  }
+  function exitPresent(){
+    presenting = false;
+    document.body.classList.remove("presenting");
+    pages.forEach(function(p){ p.classList.remove("active"); });
+    pages[current].scrollIntoView();
+  }
+  document.querySelectorAll("[data-present]").forEach(function(b){
+    b.addEventListener("click", enterPresent);
+  });
+  document.getElementById("exitPresent").addEventListener("click", exitPresent);
+  document.getElementById("prevBtn").addEventListener("click", function(){ show(current - 1); });
+  document.getElementById("nextBtn").addEventListener("click", function(){ show(current + 1); });
+  document.addEventListener("keydown", function(e){
+    if (!presenting) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(current + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(current - 1); }
+    else if (e.key === "Escape") { exitPresent(); }
+  });
+
+  /* ---------- timer ---------- */
+  var seconds = 0, ticking = null;
+  var timerEl = document.getElementById("timer");
+  var timerBtn = document.getElementById("timerBtn");
+  function renderTimer(){
+    var m = Math.floor(seconds / 60), s = seconds % 60;
+    timerEl.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  timerBtn.addEventListener("click", function(){
+    if (ticking) { clearInterval(ticking); ticking = null; timerBtn.textContent = "繼續計時"; }
+    else {
+      ticking = setInterval(function(){ seconds++; renderTimer(); }, 1000);
+      timerBtn.textContent = "暫停";
+    }
+  });
+  document.getElementById("timerReset").addEventListener("click", function(){
+    seconds = 0; renderTimer();
+  });
+
+  /* ---------- demo: Chile depth ---------- */
+  var chileRange = document.getElementById("chileRange");
+  var quakeDot = document.getElementById("quakeDot");
+  function updateChile(){
+    var dist = +chileRange.value;
+    var depth = Math.min(300, Math.round(dist * Math.tan(30 * Math.PI / 180)));
+    document.getElementById("chileDist").textContent = dist;
+    document.getElementById("chileDepth").textContent = depth + " km";
+    document.getElementById("chileZone").textContent =
+      depth <= 70 ? "淺源（0–70 km）" : depth <= 150 ? "中源（70–150 km）" : "深源（150–300 km）";
+    quakeDot.setAttribute("cx", 80 + dist / 520 * 480);
+    quakeDot.setAttribute("cy", 46 + depth / 300 * 216);
+  }
+  chileRange.addEventListener("input", updateChile);
+  updateChile();
+
+  /* ---------- demo: travel time ---------- */
+  var ttRange = document.getElementById("ttRange");
+  function updateTT(){
+    var x = +ttRange.value;
+    var td = x / 400 * 1000, tr = (x / 1200 + 0.05) * 1000;
+    document.getElementById("ttDist").textContent = x;
+    document.getElementById("tDirect").textContent = td.toFixed(0) + " ms";
+    document.getElementById("tRefr").textContent = tr.toFixed(0) + " ms";
+    var max = Math.max(td, tr);
+    var bd = document.getElementById("barDirect"), br = document.getElementById("barRefr");
+    bd.style.width = (td / max * 100) + "%";
+    br.style.width = (tr / max * 100) + "%";
+    bd.classList.toggle("fast", td < tr);
+    br.classList.toggle("fast", tr < td);
+    document.getElementById("ttVerdict").innerHTML = Math.abs(td - tr) < 1
+      ? "兩者在約 <b>30 m</b> 處同時到達——這就是走時曲線的轉折點。"
+      : (td < tr
+        ? "距離較近，<b>直達波先到</b>（橘色），走時由 V1=400 m/s 決定。"
+        : "距離較遠，<b>折射波反超先到</b>（橘色），走時由 V2=1200 m/s 決定。");
+  }
+  ttRange.addEventListener("input", updateTT);
+  updateTT();
+
+  /* ---------- demo: gravity ---------- */
+  var gIds = ["gObs","gT","gH","gRho"];
+  function updateGravity(){
+    var gObs = parseFloat(document.getElementById("gObs").value);
+    var gT = parseFloat(document.getElementById("gT").value);
+    var h = parseFloat(document.getElementById("gH").value);
+    var rho = parseFloat(document.getElementById("gRho").value);
+    if ([gObs,gT,h,rho].some(isNaN)) return;
+    var fa = gObs - gT + 0.3086 * h;
+    var b = fa - 0.04192 * rho * h;
+    document.getElementById("gFA").textContent = fa.toFixed(2);
+    document.getElementById("gB").textContent = b.toFixed(2);
+    document.getElementById("gNote").textContent = b < 0
+      ? "布蓋異常為負，代表地下質量比平均少（例如沉積盆地或較厚的地殼）。"
+      : "布蓋異常為正，代表地下有額外質量（例如高密度岩體或較薄的地殼）。";
+  }
+  gIds.forEach(function(id){
+    document.getElementById(id).addEventListener("input", updateGravity);
+  });
+  updateGravity();
+
+  /* ---------- demo: isostasy models ---------- */
+  var modelTexts = {
+    airy: "Airy：密度不變、厚度改變，高山底下有深山根，像冰山浮在水上。",
+    pratt: "Pratt：補償深度不變、密度改變，高山由較輕的岩石組成。",
+    flex: "撓曲：岩石圈有強度，載重由整片板塊彎曲來支撐，影響範圍較廣。"
+  };
+  document.querySelectorAll("[data-model]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-model]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var m = btn.getAttribute("data-model");
+      ["airy","pratt","flex"].forEach(function(k){
+        document.getElementById("model-" + k).hidden = (k !== m);
+      });
+      document.getElementById("modelText").textContent = modelTexts[m];
+    });
+  });
+
+  /* ---------- demo: vertical exaggeration (HW5) ---------- */
+  var exaggRange = document.getElementById("exaggRange");
+  var fjordLand = document.getElementById("fjordLand");
+  /* schematic profile: [x, elevation] from sea, through fjord, to highland */
+  var fjordProfile = [[0,0],[90,0],[140,-28],[210,-34],[260,-10],[300,38],[340,55],[390,42],[440,60],[500,48],[560,58],[640,50]];
+  function updateExagg(){
+    var ex = parseFloat(exaggRange.value);
+    var seaY = 150, baseY = 262, scale = 0.85;
+    var d = fjordProfile.map(function(pt, i){
+      var y = seaY - pt[1] * ex * scale;
+      return (i === 0 ? "M" : "L") + pt[0] + " " + y.toFixed(1);
+    }).join(" ") + " L640 " + baseY + " L0 " + baseY + " Z";
+    fjordLand.setAttribute("d", d);
+    document.getElementById("exaggVal").textContent = ex.toFixed(1);
+    document.getElementById("exaggText").innerHTML =
+      ex < 1 ? "誇大不足 1 倍：起伏被壓扁，峽灣和高地看起來都<b>不明顯</b>。"
+      : ex <= 2 ? "約 " + ex.toFixed(1) + " 倍：峽灣深度和高地起伏都<b>看得清楚</b>，又不至於太失真。"
+      : ex.toFixed(1) + " 倍：地形被拉得很陡，視覺衝擊強，但坡度已經<b>明顯失真</b>。";
+  }
+  exaggRange.addEventListener("input", updateExagg);
+  updateExagg();
+
+  /* ---------- demo: Pg/Lg ---------- */
+  document.querySelectorAll("[data-pglg]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.getElementById("pglgText").innerHTML = btn.getAttribute("data-pglg") === "a"
+        ? "訊號 A：Pg/Lg 比值高，比較像<b>爆炸</b>——爆炸是向外推擠，能量集中在 P 波。"
+        : "訊號 B：Lg 明顯且較強，比較像<b>天然地震</b>——斷層錯動產生較強的 S 波。";
+    });
+  });
+})();
+</script>
+</body>
+</html>
